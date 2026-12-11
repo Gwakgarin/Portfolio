@@ -166,7 +166,7 @@ p,li,figcaption{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
 .tl .pt.e span{left:auto;right:-7px}
 
 /* 가로 장면 */
-.hz{position:relative;height:300vh}
+.hz{position:relative;height:500vh}.hz.wfz{height:380vh}
 .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,40px)}
 .hz .track{display:flex;gap:20px;padding-left:max(var(--gl),calc((100% - 1320px) / 2 + var(--gl)));padding-right:max(var(--gr),calc((100% - 1320px) / 2 + var(--gr)));will-change:transform;align-items:flex-end}
 .hz figure{flex:0 0 auto;width:min(640px,78vw)}
@@ -761,7 +761,7 @@ p,li,figcaption,h1,h2,h3,.sub,.kv span,.st{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{transform:none}
-  .hz{height:auto}.hz .pin{position:static;height:auto;padding-block:64px}.hz .track{overflow-x:auto;transform:none!important;padding-right:var(--gr)}
+  .hz,.hz.wfz{height:auto}.hz .pin{position:static;height:auto;padding-block:64px}.hz .track{overflow-x:auto;transform:none!important;padding-right:var(--gr)}
   .bars.pre i{transform:none}
 }
 
@@ -1436,7 +1436,7 @@ p.k,.res dd span{text-wrap:balance}
   </div>
 </section>
 
-<section class="hz wfz" data-hz data-sec="Pibot" aria-label="Pibot 와이어프레임" id="pibot-ux" style="background:var(--p-d);color:var(--p-ink);height:240vh">
+<section class="hz wfz" data-hz data-sec="Pibot" aria-label="Pibot 와이어프레임" id="pibot-ux" style="background:var(--p-d);color:var(--p-ink)">
   <div class="pin">
     <div class="w hdr"><div><h3>Claude Design으로 설계한 <b>와이어프레임</b> <a href="https://claude.ai/artifact/Yb9xGmPibRDwfG6RGzR696" class="more">와이어프레임 보기 ↗</a></h3><p class="wfn">와이어프레임 단계의 설계이고, 앱 구현은 팀원이 맡았습니다.</p></div><span class="cnt" data-cnt>1 / 7</span></div>
     <div class="track">
