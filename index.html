@@ -664,7 +664,7 @@ svg.gd line.f{stroke:var(--gl)}
 svg.gd text{fill:var(--sub);font:10px var(--mono);opacity:.8}
 .bk-t .cv{flex-direction:column;gap:14px}
 .rk .bk-t .aa{color:var(--r-ink)}
-.bk-t .aa{font-size:clamp(72px,8vw,120px);line-height:.9;letter-spacing:-.05em;font-weight:700;position:relative;z-index:1}
+.bk-t .aa{display:block;padding:0;gap:0;font-size:clamp(72px,8vw,120px);line-height:.9;letter-spacing:-.05em;font-weight:700;position:relative;z-index:1}
 .bk-t .fn{font-size:15px;font-weight:600;position:relative;z-index:1}.bk-t .fn span{font-weight:400;color:var(--sub)}
 .mos{width:100%;display:flex;flex-direction:column;gap:1px;background:var(--bl)}
 .mos>div{display:flex;gap:1px}
@@ -1080,6 +1080,7 @@ topics.sort(key=lambda t: (-t["adjusted_wrong_rate"],
         <dt>내 담당</dt><dd>AI 에이전트, 일정 검증, 장소 데이터, 화면 설계, 로고, 캐릭터</dd>
         <dt>팀원</dt><dd>앱 구현, 서버 구축과 배포, 길찾기 · 날씨 도구</dd>
         <dt>화면</dt><dd><a href="https://claude.ai/artifact/Yb9xGmPibRDwfG6RGzR696">와이어프레임 33개 화면</a></dd>
+        <dt>코드</dt><dd><a href="https://github.com/pibot-team/pibot">github.com/pibot-team/pibot</a></dd>
       </dl>
     </div>
     <div class="hero w trio-ph">
@@ -1734,7 +1735,7 @@ topics.sort(key=lambda t: (-t["adjusted_wrong_rate"],
   (function(){
     var NS='http://www.w3.org/2000/svg';
     function met(el,ch){ var cs=getComputedStyle(el),c=document.createElement('canvas').getContext('2d'); c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily; var f=c.measureText(ch); return {asc:f.fontBoundingBoxAscent,des:f.fontBoundingBoxDescent,ca:f.actualBoundingBoxAscent,cd:f.actualBoundingBoxDescent,lh:parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)}; }
-    function base(el,box){ var r=el.getBoundingClientRect(),m=met(el,'x'); return r.top-box.top+(r.height-(m.asc+m.des))/2+m.asc; }
+    function base(el,box){ var s=document.createElement('span'); s.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(s); var y=s.getBoundingClientRect().top-box.top; s.remove(); return y; }
     function ln(g,x1,y1,x2,y2,c){ var l=document.createElementNS(NS,'line'); l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2); if(c) l.setAttribute('class',c); g.appendChild(l); }
     function draw(){
       document.querySelectorAll('.bk').forEach(function(bk){
