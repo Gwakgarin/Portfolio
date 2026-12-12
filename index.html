@@ -964,6 +964,122 @@ details.more>div{padding:4px 0 28px}
 /* 표지와 목차는 화면 끝까지, 내용만 1320px 안에 */
 body>.cover.w,body>.index.w{max-width:none;padding-left:max(var(--gl),calc((100% - 1320px) / 2 + var(--gl)));padding-right:max(var(--gr),calc((100% - 1320px) / 2 + var(--gr)))}
 
+/* 스크롤 확대: 화면 가운데 올 때 목업이 커졌다가 지나가면 제자리. 오프너 아래 끝에 붙어 있어 아래를 기준으로 키움 */
+[data-zoom]{transform-origin:50% 100%}
+[data-zoom] .hero-in{will-change:auto}
+/* 화면 이어 넘기기: 휴대폰 한 대를 세워 두고 스크롤하면 화면이 위로 밀려 다음 화면으로 */
+.stp{position:relative;margin-top:8px}
+.stp-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,7vw,120px);align-items:start;justify-content:start;padding-top:12vh} /* 위쪽 글과 같은 왼쪽 선에 휴대폰 */
+.stp .phone{grid-column:1;width:min(40vw,53vh);transform-origin:50% 0;will-change:transform}
+.stp-tx{grid-column:2;align-self:center;margin-top:-12vh;max-width:440px}
+.stp-tx .k{margin:0 0 clamp(22px,3.4vh,40px)}
+.stp .stk{position:relative;flex:1;min-height:0;overflow:hidden;background:#0f1014}
+.stp .stk img{opacity:0;background:#0f1014;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;will-change:transform}
+.stp ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(22px,3vh,36px);max-width:440px}
+.stp li button{all:unset;cursor:pointer;display:block;opacity:.3;transition:opacity .35s}
+.stp li button:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
+.stp li.on button{opacity:1}
+.stp li b{display:block;font-size:clamp(20px,2vw,26px);font-weight:700;color:var(--r-ink);margin-bottom:6px}
+.stp li span{font-size:15px;line-height:1.65;color:var(--sub)}
+/* POCO 두 역할: 화면 속 요소를 눌러 화면 전환 */
+.pc2{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,min(22vw,32vh,300px)) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:center;margin-top:8px}
+.pc2>figure:first-child{grid-column:2;grid-row:1}
+.pc2>figure:nth-child(2){grid-column:3;grid-row:1}
+.pc2-tx{grid-column:4;grid-row:1}
+.pc2-tx.pc2-l{grid-column:1;justify-self:end;text-align:right} /* 사용자 설명은 왼쪽, 보호자 설명은 오른쪽 */
+.pc2-tx{display:grid;gap:clamp(28px,4vh,48px);max-width:340px;justify-self:start} /* 두 폰은 화면 가운데, 설명은 오른쪽 옆 */
+.pc2-tx p{margin:0;font-size:15px;line-height:1.65;color:var(--sub)}
+.pc2-tx b{display:block;font-size:19px;color:#141416;margin-bottom:6px}
+.pc2-tx span{display:block}
+@media (max-width:900px){.pc2{grid-template-columns:repeat(2,minmax(0,1fr))}.pc2>figure:first-child,.pc2>figure:nth-child(2){grid-column:auto;grid-row:auto}.pc2 .pc2-tx,.pc2 .pc2-tx.pc2-l{grid-column:1/-1;grid-row:auto;justify-self:start;text-align:left}.pc2-tx{grid-column:1/-1;padding-left:0}}
+.pc2 figure{display:flex;flex-direction:column;gap:16px;min-width:0;margin:0}
+.pc2 .hint{margin-top:6px;font-size:13px;font-weight:600;color:#178A5E}
+.pcs{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.pcv{position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;transform:translateY(2%);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.pcv.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .16s,transform .45s .16s cubic-bezier(.2,.8,.2,1)} /* 앞 화면이 사라진 뒤 다음 화면 (겹쳐 보이지 않게) */
+.pcv img{display:block;width:100%;height:auto}
+.hs{all:unset;position:absolute;cursor:pointer;border-radius:999px}
+.hs::after{content:"";position:absolute;inset:-6%;border-radius:inherit;box-shadow:0 0 0 2px rgba(23,138,94,.55);opacity:0;animation:hsp 2.2s ease-out infinite}
+.hs:hover::after,.hs:focus-visible::after{animation:none;opacity:1}
+.hs:focus-visible{outline:none}
+@keyframes hsp{0%{opacity:.9;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.15)}}
+.pc2 .phone.ring{animation:ring .5s 2}
+@keyframes ring{0%,100%{transform:none}25%{transform:translateX(-1.5%)}75%{transform:translateX(1.5%)}}
+@media (prefers-reduced-motion:reduce){.hs::after{animation:none;opacity:.6}.pcv,.pcv.on{transition:none}.pc2 .phone.ring{animation:none}}
+/* 글 옆에 표: 넓은 화면에서 오른쪽이 비지 않게 */
+.sd2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.sd2>.case-ev{margin-top:0!important}
+@media (max-width:900px){.sd2{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* POCO 자동 시연: 커서가 혼자 움직이며 누름 */
+.pc2{position:relative}
+.pc2-tx p{transition:opacity .4s}
+.pc2.auto .pc2-tx p{opacity:.38}.pc2.auto .pc2-tx p.act{opacity:1}
+.fcur{position:absolute;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:5;opacity:0;transition:transform .5s cubic-bezier(.45,.05,.25,1),opacity .3s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.fcur svg{width:100%;height:100%;display:block;transition:transform .15s}
+.fcur.press svg{transform:scale(.82)}
+.fcur i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(23,138,94,.35);transform:scale(0);opacity:0}
+.fcur.press i{animation:tap .6s ease-out}
+@keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.8);opacity:0}}
+/* 하루 재생 폰 위에 다른 탭 화면을 덮음 (앱 소스 기준으로 그린 화면) */
+.dd-ph .scr{position:relative}
+.dd-ov{position:absolute;left:0;right:0;top:0;height:90.5%;overflow:hidden;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s;background:#fff} /* 캡처 속 하단 메뉴는 잘라 내고 폰의 하단 메뉴를 그대로 씀 */
+.dd-ov.on{opacity:1}
+.dd-ov img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:0;transition:opacity .2s}
+.dd-ov img.on{opacity:1}
+.dd-ph .sn{position:relative;z-index:5}
+.dd-ph .sn span{cursor:pointer}
+#day{position:relative}
+/* 글은 왼쪽 한 칸(제목, 설명, 지금 일어난 일, 재생 막대), 두 폰은 오른쪽. 한 화면에 다 들어오게 폰 크기는 화면 높이에 맞춤 */
+.dd{--phw:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:22px}
+.dd>.dh{align-self:stretch;margin:0}
+.dd>.dd-ph{order:1;max-width:none;width:var(--phw)}
+.dd>.dd-r{order:2;width:var(--phw);text-align:center;min-height:4.2em}
+.dd>.dd-bar{order:3;width:var(--phw);flex-wrap:nowrap}
+.dd>.dd-hint{order:4}
+.dd-track{min-width:0}
+.dd>.dd-r .dd-now{justify-content:center;gap:12px}
+.dd>.dd-r .dd-how{margin-top:4px}
+.dd>.dd-r .dd-tabcap{display:none}
+.dd>.dd-r.tab .dd-now,.dd>.dd-r.tab .dd-how{display:none}
+.dd>.dd-r.tab .dd-tabcap{display:block}
+.dd-tabcap b{display:block;font-size:clamp(18px,1.4vw,22px);color:#141416}
+.dd-tabcap span{display:block;font-size:15px;color:var(--sub);margin-top:6px}
+.dd-hint{font-size:12.5px;color:#7A8A82;margin:0}
+.dd-br{display:none}
+@media (min-width:1000px){.dd-br{display:inline}} /* 왼쪽 칸에서 "두 | 사람의 화면"으로 끊기지 않게 */
+@media (min-width:1000px){
+  .dd{--phw:min(50vw,680px,calc((100svh - 170px) * 0.855));display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(40px,5vw,96px);row-gap:0;align-items:start;min-height:calc(100svh - 110px)}
+  .dd>.dd-ph{grid-column:2;grid-row:1/-1;align-self:center}
+  .dd>.dh{grid-column:1;grid-row:2;max-width:620px}
+  .dd>.dh h3{font-size:clamp(28px,2.7vw,42px)}
+  .dd>.dd-r{grid-column:1;grid-row:3;width:auto;max-width:560px;text-align:left;margin-top:clamp(24px,4vh,44px)}
+  .dd>.dd-r .dd-now{justify-content:flex-start}
+  .dd>.dd-r .dd-now b{font-size:clamp(36px,3.4vw,60px);font-weight:200}
+  .dd>.dd-bar{grid-column:1;grid-row:4;width:100%;max-width:560px;margin-top:18px}
+  .dd>.dd-hint{grid-column:1;grid-row:5;margin-top:12px}
+}
+/* 재생 막대: 두 폰 아래에 넓게, 동영상 재생 막대처럼 */
+.dd-bar{display:flex;align-items:center;gap:clamp(16px,2vw,24px)}
+.dd-bar .btn.g{margin-top:0;flex:none}
+.dd-track{flex:1;min-width:240px}
+.dd-bar .wave{height:54px;margin-top:0}
+/* 바뀐 요소만 잠깐 커짐: 사용자 폰은 소리 원과 확인 화면, 보호자 폰은 새 기록 줄, 바뀐 요약 칸, 위험 배너 */
+.dd-ph .pop{position:relative;z-index:3;animation:ddpop 1.3s cubic-bezier(.3,.7,.2,1)}
+.dd-ph .su-sos{z-index:6} /* 확인 화면은 하단 메뉴와 커진 요소보다 위 */
+.dd-ph .sg-l li.pop{transform-origin:0 50%}
+@keyframes ddpop{0%{transform:scale(1)}22%{transform:scale(1.14);filter:drop-shadow(0 6px 14px rgba(20,40,30,.18))}60%{transform:scale(1.1)}100%{transform:scale(1);filter:none}}
+@media (prefers-reduced-motion:reduce){.dd-ph .pop{animation:none}}
+
+.dd-tab{margin-top:30px;max-width:460px}
+.dd-tab b{display:block;font-size:18px;color:#141416;margin-bottom:6px}
+.dd-tab span{display:block;font-size:15px;line-height:1.65;color:var(--sub)}
+/* 하단 탭 누르는 자리: 이미지와 같은 비율 상자 위에 (.tabs는 페이지에 이미 있는 이름이라 pctab) */
+.pcs .pctab{position:absolute;left:0;top:0;width:100%;aspect-ratio:780/1733;pointer-events:none;z-index:2}
+.pcs .pctab .hs{pointer-events:auto;top:88.6%;height:6.6%;width:20.2%}
+.pcs .pctab.t5 .hs{width:17.4%}
+.pcs .pctab.off{display:none}
+.hs::after{animation:none}
+.hs.pulse::after{animation:hsp 2.2s ease-out infinite}
 /* 마지막 줄에 한두 단어만 남지 않게 */
 p,li,dd,dt,figcaption,span,b,a{text-wrap:pretty}
 p.k,.res dd span{text-wrap:balance}
@@ -1013,7 +1129,7 @@ p.k,.res dd span{text-wrap:balance}
         <dt>코드</dt><dd><a href="https://github.com/Gwakgarin/study-agent">github.com/Gwakgarin/study-agent</a></dd>
       </dl>
     </div>
-    <div class="hero w"><div class="browser hero-in" data-par="-0.06"><div class="chrome"><i></i><i></i><i></i><span>recap-study-agent.fly.dev</span></div><img src="img/recap_land_hd.jpg" alt="Recap 소개 페이지 첫 화면"></div></div>
+    <div class="hero w" data-zoom="0.08"><div class="browser hero-in" data-par="-0.06"><div class="chrome"><i></i><i></i><i></i><span>recap-study-agent.fly.dev</span></div><img src="img/recap_land_hd.jpg" alt="Recap 소개 페이지 첫 화면"></div></div>
   </div>
   <div class="ed rk" style="padding-top:0">
   <div class="w">
@@ -1207,21 +1323,23 @@ p.k,.res dd span{text-wrap:balance}
     <div class="band rv">
       <span class="lab">FIX</span>
       <div style="min-width:0">
+<div class="sd2"><div>
         <p class="st sm">시도 횟수를 반영한 <b>약점 순위 보정</b></p>
         <p class="sub case-lead">직접 쓰다 약점 순위가 실제 복습 순서와 어긋난 걸 발견해, 실패 테스트로 먼저 재현하고 정렬 기준만 바꿨습니다. 화면의 오답률은 실제 비율이라 그대로 두어 응답 형식과 프론트엔드는 바뀌지 않았습니다.</p>
-        <div class="case-ev" style="max-width:820px">
+        </div>
+        <div class="case-ev">
           <p class="k">약점 순위 비교 · 보정 점수 = (오답 + 1) / (시도 + 2)</p>
           <div class="chk c3 wk">
             <div class="ch"><span></span><span>기존 · 오답률</span><span>변경 · 보정 점수</span></div>
             <div><b>주제 A · 1번 풀고 1번 틀림</b><span class="y">100% · 1위</span><span>66.7% · 2위</span></div>
             <div><b>주제 B · 10번 풀고 9번 틀림</b><span>90% · 2위</span><span class="y">83.3% · 1위</span></div>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
     <div class="rv" style="margin-top:clamp(36px,4vw,56px)">
       <p class="k">실사용 기반 학습 UX 개선 · 네 가지 화면</p>
-      <div class="ux4">
+      <div class="ux4" data-steps>
       <figure class="rv"><div class="phone"><img src="img/mb_progress.jpg" alt="질문 뒤 진행 문구가 먼저 뜨는 화면"></div><figcaption><b>진행 상태</b>답이 완성되기 전에 지금 하는 일을 먼저 띄웁니다.</figcaption></figure>
       <figure class="rv"><div class="phone"><img src="img/mb_wrong.jpg" alt="보기를 눌러 채점된 퀴즈 화면"></div><figcaption><b>퀴즈 채점</b>번호를 적어 보내던 퀴즈를 누르는 보기로 바꾸고, 내 선택과 정답을 같은 자리에서 보여 줍니다.</figcaption></figure>
       <figure class="rv"><div class="phone"><img src="img/mb_sources.jpg" alt="답변 아래 참고한 노트가 펼쳐진 화면"></div><figcaption><b>답변 근거</b>답이 어느 노트의 어느 문단에서 왔는지 답변 바로 아래에서 펼쳐 봅니다.</figcaption></figure>
@@ -1279,7 +1397,7 @@ p.k,.res dd span{text-wrap:balance}
         <dt>코드</dt><dd><a href="https://github.com/pibot-team/pibot">github.com/pibot-team/pibot</a></dd>
       </dl>
     </div>
-    <div class="hero w trio-ph">
+    <div class="hero w trio-ph" data-zoom="0.12">
       <div class="hero-in"><div class="phone wf"><img src="img/wf_Planning.png" alt="일정 짜는 중 화면"></div></div>
       <div class="hero-in"><div class="phone wf"><img src="img/wf_HomeNow.png" alt="여행 중 홈 화면"></div></div>
       <div class="hero-in"><div class="phone wf"><img src="img/wf_ChatReplan.png" alt="비 예보로 다시 짜기 화면"></div></div>
@@ -1488,7 +1606,7 @@ p.k,.res dd span{text-wrap:balance}
         <dt>코드</dt><dd><a href="https://github.com/Gwakgarin/poco_project">github.com/Gwakgarin/poco_project</a></dd>
       </dl>
     </div>
-    <div class="hero w duo-ph"><div class="hero-in"><div class="phone and"><img src="img/pc_user.jpg" alt="사용자 모드 홈 화면"></div></div><div class="hero-in"><div class="phone and"><img src="img/pc_guard.jpg" alt="보호자 모드 홈 화면"></div></div></div>
+    <div class="hero w duo-ph" data-zoom="0.1"><div class="hero-in"><div class="phone and"><img src="img/pc_user.jpg" alt="사용자 모드 홈 화면"></div></div><div class="hero-in"><div class="phone and"><img src="img/pc_guard.jpg" alt="보호자 모드 홈 화면"></div></div></div>
   </div>
   <div class="ed ck" style="padding-top:0">
   <div class="w">
@@ -1506,16 +1624,16 @@ p.k,.res dd span{text-wrap:balance}
 
 <section class="ed ck" data-sec="POCO" aria-label="하루 소리 재생">
   <div class="w">
-    <div class="dh rv">
-      <span class="lab">TRY · 하루 소리 재생</span>
-      <h3>들리는 소리가 <b>두 사람의 화면</b>이 됩니다</h3>
-      <p class="sub">시간 막대를 끌거나 재생해 보세요. 생활 소리가 이어지면 사용자 폰이 기록으로 확정해 보호자 폰에 쌓고, 비명이 나면 사용자 확인 화면과 보호자 알림이 같은 순간 뜹니다. 하루는 예시이고, 확정 조건은 실제 앱의 규칙입니다.</p>
-    </div>
     <div class="dd rv" id="day">
+      <div class="dh">
+        <span class="lab">TRY · 하루 소리 재생</span>
+        <h3>들리는 소리가 <br class="dd-br"><b>두 사람의 화면</b>이 됩니다</h3>
+        <p class="sub">재생을 누르거나 시간 막대를 움직여 보세요. 식사나 대화 같은 생활 소리가 이어지면 사용자 폰이 활동으로 기록하고, 그 기록이 보호자 폰에 바로 쌓입니다. 비명 같은 위험한 소리가 들리면 사용자에게는 괜찮은지 묻는 화면이, 보호자에게는 위험 알림이 동시에 뜹니다. 하루 일정은 예시지만 기록하고 알리는 기준은 실제 앱과 같습니다.</p>
+      </div>
       <div class="dd-ph">
         <figure>
           <div class="phone and"><div class="scr">
-            <div class="su-h"><b>민수님, 좋은 하루예요</b><i class="sos-p">▲ SOS</i></div>
+            <div class="su-h"><b>별님, 좋은 하루예요</b><i class="sos-p">▲ SOS</i></div>
             <div class="su-c" data-uc><b data-ust>실제 감지 중</b><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><em data-usub>정상적인 생활 소리가<br>감지되고 있어요</em></div>
             <p class="su-db">현재 입력 · <span data-db>0.0</span> dB</p>
             <div class="su-k">
@@ -1530,7 +1648,7 @@ p.k,.res dd span{text-wrap:balance}
         </figure>
         <figure>
           <div class="phone and"><div class="scr">
-            <div class="sg-h"><span>보호자 모드</span><b>민수님 모니터링 중</b></div>
+            <div class="sg-h"><span>보호자 모드</span><b>여학교의 별님 모니터링 중</b></div>
             <div class="sg-a" data-ga><i>✓</i><span><b data-gat>안정</b><em data-gad>오늘 특이 신호가 없어요</em></span></div>
             <p class="sg-t">오늘의 활동 요약</p>
             <div class="sg-s">
@@ -1549,11 +1667,17 @@ p.k,.res dd span{text-wrap:balance}
       <div class="dd-r">
         <p class="dd-now"><b data-clock>24:00</b><span data-ev>하루가 끝났어요</span></p>
         <p class="dd-how" data-how>&nbsp;</p>
-        <svg class="wave" data-wave viewBox="0 0 1080 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <input type="range" min="360" max="1440" step="5" value="1440" data-range aria-label="하루 시간">
-        <div class="dd-ticks" aria-hidden="true"><span>06시</span><span>12시</span><span>18시</span><span>24시</span></div>
-        <button type="button" class="btn g" data-play>하루 재생</button>
+        <div class="dd-tabcap" data-tabcap><b>화면 둘러보기</b><span>두 폰 아래 탭을 누르면 그 화면이 열려요</span></div>
       </div>
+      <div class="dd-bar">
+        <button type="button" class="btn g" data-play>하루 재생</button>
+        <div class="dd-track">
+          <svg class="wave" data-wave viewBox="0 0 1080 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input type="range" min="360" max="1440" step="5" value="1440" data-range aria-label="하루 시간">
+          <div class="dd-ticks" aria-hidden="true"><span>06시</span><span>12시</span><span>18시</span><span>24시</span></div>
+        </div>
+      </div>
+      <p class="dd-hint" style="order:4">폰 아래 탭을 누르면 다른 화면도 볼 수 있어요</p>
     </div>
   </div>
 </section>
@@ -1627,18 +1751,6 @@ p.k,.res dd span{text-wrap:balance}
         <div class="bk-m"><p class="bk-c" data-n="03 COLOR">사용자는 초록, 보호자는 남색, 주의와 위험만 따뜻한&nbsp;색</p><div class="mos"><div class="r1"><div class="sw" style="background:#1FAE73;color:#fff"><span>사용자</span><span>#1FAE73</span></div><div class="sw" style="background:#16213E;color:#fff"><span>보호자</span><span>#16213E</span></div></div><div class="r2"><div class="sw" style="background:#0B3A29;color:#fff"><span>Deep</span><span>#0B3A29</span></div><div class="sw" style="background:#E7F8EF;color:#0B3A29"><span>Card</span><span>#E7F8EF</span></div><div class="sw" style="background:#6E8DFB;color:#fff"><span>Accent</span><span>#6E8DFB</span></div><div class="sw" style="background:#F5A524;color:#141416"><span>주의</span><span>#F5A524</span></div><div class="sw" style="background:#EF4444;color:#fff"><span>위험</span><span>#EF4444</span></div></div></div></div>
       </div>
         
-      </div>
-    </div>
-    <div class="band rv">
-      <span class="lab">UI</span>
-      <div style="min-width:0">
-        <p class="st sm">사용자와 보호자 <b>두 역할의 화면 설계</b></p>
-        <div class="ux4 poco4">
-          <figure><div class="phone and"><img src="img/pc_user.jpg" alt="사용자 홈"></div><figcaption><b>사용자 · 홈</b>켜 두기만 하면 되는 화면. 듣고 있는지와 기기 상태만 크게</figcaption></figure>
-          <figure><div class="phone and"><img src="img/pc_guard.jpg" alt="보호자 홈"></div><figcaption><b>보호자 · 홈</b>주의 알림, 오늘 요약, 기기 상태, 하루 기록을 위에서부터</figcaption></figure>
-          <figure><div class="phone and"><img src="img/pc_trend.jpg" alt="장기 추세"></div><figcaption><b>보호자 · 추세</b>1주, 1개월, 6개월 변화. 집계 테스트 42개, 화면 상태 테스트 11개</figcaption></figure>
-          <figure><div class="phone and"><img src="img/pc_sos.jpg" alt="긴급 상황"></div><figcaption><b>보호자 · 긴급</b>위치 확인, 출동, 전화만 남긴 화면</figcaption></figure>
-        </div>
       </div>
     </div>
   </div>
@@ -1895,6 +2007,9 @@ p.k,.res dd span{text-wrap:balance}
     var svg=''; for(var i=0;i<N;i++){ var x=360+i*10, h=Math.max(2,amp(x)*84); svg+='<rect x="'+(i*10+2)+'" y="'+(45-h/2)+'" width="6" height="'+h+'" rx="3"/>'; }
     W.innerHTML=svg; bars=[].slice.call(W.querySelectorAll('rect'));
     var dz=E.filter(function(e){return e.danger;})[0];
+    var prevN=-1, prevNow='', prevSos=true;
+    function pop(el,d){ if(!el||reduce) return; setTimeout(function(){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); },d||0); }
+    root.addEventListener('animationend',function(e){ if(e.animationName==='ddpop') e.target.classList.remove('pop'); }); /* 끝나면 원래 층으로 */
     function render(t){
       CL.textContent=t>=1439?'24:00':hm(t);
       bars.forEach(function(b,i){ var x=360+i*10, d=x>=dz.m-5&&x<dz.m+10; b.setAttribute('fill', x<=t ? (d?'#EF4444':'#1FAE73') : '#C9D5CF'); });
@@ -1910,6 +2025,18 @@ p.k,.res dd span{text-wrap:balance}
       BAT.textContent=Math.round(100-Math.max(0,t-360)/1080*38)+'%';
       ULOC.textContent=out?'외출':'집'; ULOC.className=out?'o':''; ULOC2.textContent=out?'집 반경 밖':'집 반경 안';
       SOS.hidden=!(t>=dz.m && t<dz.m+10);
+      /* 새로 생긴 것만 잠깐 커짐: 소리가 들리면 사용자 원, 조금 뒤 보호자 폰의 새 기록 */
+      var nk=now?now.k:'';
+      if(prevN>=0){
+        if(nk&&nk!==prevNow) pop(UC,0);
+        if(!SOS.hidden&&prevSos) pop(SOS.querySelector('b')||SOS,0);
+        if(past.length>prevN&&last){ var gd=last.snd?500:0;
+          setTimeout(function(){ var li=GL.querySelector('li'); if(li) pop(li,0); },gd);
+          if(last.meal) pop(MEAL.closest('span'),gd+250);
+          if(last.k==='외출'||last.k==='귀가') pop(OUT.closest('span'),gd+250);
+          if(last.danger) pop(GA,gd); }
+      }
+      prevN=past.length; prevNow=nk; prevSos=SOS.hidden; /* 재생하거나 시간 막대를 끄는 동안 시선 이동, 24시엔 둘 다 같은 크기 */
       var dg=t>=dz.m; GA.className='sg-a'+(dg?' d':''); GA.querySelector('i').textContent=dg?'!':'✓';
       GAT.textContent=dg?'위험':'안정'; GAD.textContent=dg?'큰 소리 감지 · '+ko(dz.m)+' · 본인 확인 요청':'오늘 특이 신호가 없어요';
       MEAL.textContent=past.filter(function(e){return e.meal;}).length+'회';
@@ -1922,8 +2049,8 @@ p.k,.res dd span{text-wrap:balance}
     var raf=0, playing=false, touched=false;
     function stop(){ cancelAnimationFrame(raf); playing=false; PL.textContent='하루 재생'; }
     function play(){ if(reduce){ R.value=1440; render(1439); return; }
-      playing=true; PL.textContent='멈춤'; var from=(+R.value>=1435)?360:+R.value, t0=performance.now(), dur=(1440-from)/1080*14000;
-      (function f(now){ var p=Math.min(1,(now-t0)/dur), t=Math.round(from+(1440-from)*p); R.value=t; render(Math.min(t,1439)); if(p<1&&playing) raf=requestAnimationFrame(f); else stop(); })(t0); }
+      playing=true; PL.textContent='멈춤'; var from=(+R.value>=1435)?360:+R.value, t0=performance.now(), dur=(1440-from)/1080*9000; /* 하루 9초 */
+      (function f(now){ var p=Math.min(1,(now-t0)/dur), t=Math.round(from+(1440-from)*p); R.value=t; render(Math.min(t,1439)); if(p<1&&playing) raf=requestAnimationFrame(f); else { stop(); if(p>=1) root.dispatchEvent(new CustomEvent('dayend')); } })(t0); }
     R.addEventListener('input',function(){ touched=true; stop(); render(Math.min(+R.value,1439)); });
     PL.addEventListener('click',function(){ touched=true; if(playing) stop(); else play(); });
     render(1439);
@@ -1953,6 +2080,91 @@ p.k,.res dd span{text-wrap:balance}
     function step(){ var c=seq[i%seq.length]; L.forEach(function(l,k){ l.classList.toggle('on',k===c[0]); });
       Object.keys(T).forEach(function(k){ T[k].classList.toggle('on',k===c[1]); }); i++; tm=setTimeout(step, c[0]===2?2200:1100); }
     new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!tm){ A.classList.add('run'); step(); } } else { clearTimeout(tm); tm=0; } }); },{threshold:.35}).observe(A);
+  })();
+
+  /* 화면 이어 넘기기: 넓은 화면에서만, 네 화면 격자를 휴대폰 한 대 + 설명 목록으로 바꿈 */
+  (function(){
+    var g=document.querySelector('[data-steps]'); if(!g||reduce||innerWidth<900) return;
+    var figs=[].slice.call(g.querySelectorAll('figure')), n=figs.length;
+    var box=document.createElement('div'); box.className='stp'; box.style.height='calc(100vh + '+(n*75)+'vh)';
+    var FOC=[0,.18,.22,.1]; /* 화면마다 핵심이 보이도록 화면 안에서 올릴 만큼(화면 높이 비율) */
+    var imgs=figs.map(function(f){ return '<img src="'+f.querySelector('img').getAttribute('src')+'" alt="'+f.querySelector('img').getAttribute('alt')+'">'; }).join('');
+    var lis=figs.map(function(f,i){ var c=f.querySelector('figcaption'), b=c.querySelector('b').textContent, t=c.textContent.slice(b.length);
+      return '<li'+(i?'':' class="on"')+'><button type="button" data-i="'+i+'"><b>'+b+'</b><span>'+t+'</span></button></li>'; }).join('');
+    var lab=g.previousElementSibling&&g.previousElementSibling.matches('.k')?g.previousElementSibling:null; /* 부제목은 고정 화면 안 설명 위로 */
+    box.innerHTML='<div class="stp-pin"><div class="phone"><div class="stk scr">'+imgs+'</div></div><div class="stp-tx">'+(lab?'<p class="k">'+lab.innerHTML+'</p>':'')+'<ol>'+lis+'</ol></div></div>';
+    if(lab) lab.style.display='none';
+    g.parentNode.insertBefore(box,g); g.style.display='none';
+    var ims=box.querySelectorAll('.stk img'), li=box.querySelectorAll('li'), tick=false;
+    function at(){ var r=box.getBoundingClientRect(), H=innerHeight; return Math.min(1,Math.max(0,-r.top/(r.height-H))); }
+    function sm(x){ x=Math.min(1,Math.max(0,x)); return x*x*(3-2*x); }
+    var A=.55; /* 구간마다 앞 55%는 화면 안 스크롤, 뒤 45%는 앞 화면이 사라진 뒤 다음 화면이 떠오름(겹치거나 이음매 안 보이게) */
+    function draw(){ tick=false; var q=at()*(n-1+A), k=Math.min(n-1,Math.floor(q)), f=q-k; if(k===n-1) f=Math.min(f,A);
+      var ph=box.querySelector('.phone'), sk=box.querySelector('.stk'), pr=box.querySelector('.stp-pin').getBoundingClientRect(), skr=sk.getBoundingClientRect();
+      var hid=Math.max(0,(skr.bottom-pr.bottom)/(skr.height||1)); /* 화면 아래로 잘려 안 보이는 비율: 그만큼만 올림 */
+      var off=Math.min(FOC[k]||0,hid)*sm(f/A), t=f>A?sm((f-A)/(1-A)):0;
+      for(var i=0;i<n;i++){ var st=ims[i].style;
+        if(i===k){ st.opacity=(1-sm(t*2)).toFixed(3); st.transform='translateY('+(-off*100-sm(t*2)*3).toFixed(2)+'%)'; }
+        else if(i===k+1){ var u=sm(t*2-1); st.opacity=u.toFixed(3); st.transform='translateY('+((1-u)*4).toFixed(2)+'%)'; }
+        else { st.opacity=0; st.transform='none'; } }
+      ph.style.transform='scale('+(1+.07*Math.sin(Math.PI*t)).toFixed(4)+')';
+      var on=t>.5?k+1:k; for(i=0;i<n;i++) li[i].classList.toggle('on',i===on); }
+    box.addEventListener('click',function(e){ var b=e.target.closest('button[data-i]'); if(!b) return;
+      var r=box.getBoundingClientRect(), H=innerHeight, i=+b.dataset.i;
+      scrollTo({top:scrollY+r.top+(r.height-H)*((i+A*.999)/(n-1+A)),behavior:'smooth'}); });
+    addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(draw); } },{passive:true});
+    addEventListener('resize',draw); draw();
+  })();
+
+  /* POCO 하루 재생 폰: 아래 탭을 누르면 그 화면으로. 하루 재생이 끝나면 커서가 탭을 한 번 둘러봄, 직접 만지면 멈춤 */
+  (function(){
+    var root=document.getElementById('day'); if(!root) return;
+    var phs=root.querySelectorAll('.dd-ph .phone'), CAPEL=root.querySelector('[data-tabcap]');
+    var TABS={u:['home','uana','uset'],g:['home','gtl','trend','galert','gset']};
+    var IMG={uana:'pc_u_analysis',uset:'pc_u_settings',gtl:'pc_g_timeline',trend:'pc_trend',galert:'pc_g_alerts',gset:'pc_g_settings'};
+    var CAP={home:['화면 둘러보기','두 폰 아래 탭을 누르면 그 화면이 열려요'],
+      uana:['사용자 · 분석','소리가 하나의 행동으로 확정되면 시간과 함께 쌓이는 오늘의 활동 기록'],
+      uset:['사용자 · 설정','마이크 감도, 알림, 보호자 연동, 계정 정보'],
+      gtl:['보호자 · 타임라인','오늘의 총 활동, 수면, 이상 신호와 시간순 기록. 위험 신호는 빨간 점으로'],
+      trend:['보호자 · 추세','1주, 1개월, 6개월 변화. 집계 테스트 42개, 화면 상태 테스트 11개'],
+      galert:['보호자 · 알림','위험 알림, 식사·외출·인지 활동 변화 탐지, 일반 알림을 나눠서'],
+      gset:['보호자 · 설정','사용자 연동 정보, 알림 수신, 새 사용자 연동, 로그아웃']};
+    var P={};
+    [['u',phs[0]],['g',phs[1]]].forEach(function(a){ var key=a[0], ph=a[1]; if(!ph) return; var scr=ph.querySelector('.scr'), nav=scr.querySelector('.sn');
+      var ov=document.createElement('div'); ov.className='dd-ov'; ov.setAttribute('aria-hidden','true');
+      TABS[key].slice(1).forEach(function(v){ var im=new Image(); im.src='img/'+IMG[v]+'.jpg'; im.alt=''; im.dataset.v=v; ov.appendChild(im); });
+      scr.insertBefore(ov,nav);
+      nav.querySelectorAll('span').forEach(function(sp,i){ sp.dataset.go=TABS[key][i]; sp.setAttribute('role','button'); sp.tabIndex=0;
+        sp.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sp.click(); } }); });
+      P[key]={ph:ph,ov:ov,nav:nav,sb:null}; });
+    if(!P.u||!P.g) return;
+    function show(key,v){ var o=P[key], home=v==='home';
+      o.ov.classList.toggle('on',!home); o.ov.querySelectorAll('img').forEach(function(im){ im.classList.toggle('on',im.dataset.v===v); });
+      o.nav.querySelectorAll('span').forEach(function(sp){ sp.classList.toggle('on',sp.dataset.go===v); });
+      var st=o.ph.style;
+      if(!home){ if(o.sb==null){ o.sb=st.getPropertyValue('--sbg'); o.sf=st.getPropertyValue('--sfg'); } st.setProperty('--sbg','rgb(255,255,255)'); st.setProperty('--sfg','#111'); }
+      else if(o.sb!=null){ st.setProperty('--sbg',o.sb); st.setProperty('--sfg',o.sf); o.sb=null; }
+      var c=CAP[v], other=home&&['u','g'].filter(function(k){ return k!==key&&P[k].ov.classList.contains('on'); })[0]; if(other) c=CAP[P[other].ov.querySelector('img.on').dataset.v]; CAPEL.children[0].textContent=c[0]; CAPEL.children[1].textContent=c[1];
+      var anyTab=['u','g'].some(function(k){ return P[k].ov.classList.contains('on'); }); root.querySelector('.dd-r').classList.toggle('tab',anyTab); }
+    function homeAll(){ show('u','home'); show('g','home'); }
+    var run=0, cur=null;
+    function stopTour(){ run++; if(cur) cur.style.opacity=0; }
+    root.addEventListener('click',function(e){ var sp=e.target.closest('.dd-ph .sn [data-go]');
+      if(sp){ show(sp.closest('.phone')===P.u.ph?'u':'g', sp.dataset.go); var pl=root.querySelector('[data-play]'); if(e.isTrusted && pl.textContent==='멈춤') pl.click(); } /* 재생 중에 탭을 누르면 재생은 멈춤 */
+      if(e.isTrusted){ stopTour(); if(e.target.closest('[data-play]')) homeAll(); } });
+    root.querySelector('[data-range]').addEventListener('input',function(){ stopTour(); homeAll(); });
+    if(reduce) return;
+    cur=document.createElement('div'); cur.className='fcur'; cur.setAttribute('aria-hidden','true');
+    cur.innerHTML='<i></i><svg viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.6-4.3 2.9 6.6 2.9-1.3-2.9-6.5h6.3z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    root.appendChild(cur);
+    function wait(ms,id){ return new Promise(function(ok,no){ setTimeout(function(){ id===run?ok():no(); },ms); }); }
+    function tap(key,v,id){ var el=P[key].nav.querySelector('[data-go="'+v+'"]'), r=el.getBoundingClientRect(), R=root.getBoundingClientRect();
+      cur.style.opacity=1; cur.style.transform='translate('+(r.left-R.left+r.width*.5)+'px,'+(r.top-R.top+r.height*.4)+'px)';
+      return wait(540,id).then(function(){ cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); el.click(); return wait(250,id); }).then(function(){ cur.classList.remove('press'); }); }
+    var STEPS=[['g','gtl',1300],['g','galert',1300],['u','uana',1300],['g','home',300],['u','home',300]]; /* 핵심 화면 셋만 짧게, 나머지 탭은 직접 눌러 보기 */
+    root.addEventListener('dayend',function(){ var id=++run, p=wait(500,id);
+      STEPS.forEach(function(st){ p=p.then(function(){ return tap(st[0],st[1],id); }).then(function(){ return wait(st[2],id); }); });
+      p.then(function(){ cur.style.opacity=0; }).catch(function(){}); });
   })();
 
   /* 기기 프레임: 상태 표시줄, 홈 표시, 안드로이드 내비 */
@@ -2040,7 +2252,7 @@ p.k,.res dd span{text-wrap:balance}
 
   /* 스크롤: 진행 막대, 위치, 가로 장면, 시차 */
   var bar=document.querySelector('.bar'), nav=document.querySelector('.nav'), secs=[].slice.call(document.querySelectorAll('[data-sec]'));
-  var hzs=[].slice.call(document.querySelectorAll('[data-hz]')), pars=[].slice.call(document.querySelectorAll('[data-par]')), endEl=document.querySelector('.end');
+  var hzs=[].slice.call(document.querySelectorAll('[data-hz]')), pars=[].slice.call(document.querySelectorAll('[data-par]')), zooms=[].slice.call(document.querySelectorAll('[data-zoom]')), endEl=document.querySelector('.end');
   var ticking=false;
   function frame(){ ticking=false;
     var H=innerHeight, h=document.documentElement.scrollHeight-H; bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
@@ -2056,6 +2268,11 @@ p.k,.res dd span{text-wrap:balance}
       var off=(r.top+r.height/2-H/2)*parseFloat(el.dataset.par); var base=el.dataset.base;
       if(base===undefined){ base=el.style.transform||''; el.dataset.base=base; }
       el.style.transform=base+' translateY('+off.toFixed(1)+'px)'; });
+    var narrow=innerWidth<700;
+    zooms.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom<-200||r.top>H+200){ el.style.transform=''; return; }
+      var d=Math.abs((r.top+r.height/2-H/2)/H), k=Math.max(0,1-d/0.62), e=k*k*(3-2*k);
+      var s=1+parseFloat(el.dataset.zoom)*(narrow?.45:1)*e;
+      el.style.transform=e>0.001?'scale('+s.toFixed(4)+')':''; });
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); frame();
@@ -2066,11 +2283,66 @@ p.k,.res dd span{text-wrap:balance}
    거친 격자에서 노이즈를 계산하고, 2px 단위로 보간해 단계와 경계선을 그림 (SVG 필터 없이) */
 (function(){
 var cv=document.querySelector('.cover.cv2'),c=cv&&cv.querySelector('.tx');if(!c)return;
-var x=c.getContext('2d'),G=8,S=2,W,H,GW,GH,F,img,run=true;
+var x,G=8,S=2,W,H,GW,GH,F,img,run=true;
 // 종이 알갱이: 한 번만 만든 타일
 (function(){var t=document.createElement('canvas');t.width=t.height=160;var g=t.getContext('2d'),im=g.createImageData(160,160),d=im.data;
  for(var i=0;i<d.length;i+=4){var v=Math.random();d[i]=d[i+1]=d[i+2]=v<.5?255:140;d[i+3]=v<.5?0:Math.random()*13}
  g.putImageData(im,0,0);var gr=cv.querySelector('.grain');if(gr)gr.style.backgroundImage='url('+t.toDataURL()+')'})();
+
+/* 고화질: WebGL2 셰이더로 화면 해상도 그대로, 60fps. 경계는 fwidth로 매끈하게, 단마다 빛과 그림자로 깊이.
+   WebGL2가 없거나 실패하면 아래 기존 캔버스 방식으로 그림 */
+if((function(){
+ var gl=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return false;
+ var VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+ var FS='#version 300 es\nprecision highp float;\nuniform vec2 R;uniform float T,D,MS;uniform vec2 M;uniform vec4 NE,FC;out vec4 o;\n'+
+ 'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n'+
+ 'float vn(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}\n'+
+ 'const vec3 L0=vec3(1.),L1=vec3(247.,247.,253.)/255.,L2=vec3(240.,240.,252.)/255.,L3=vec3(231.,231.,249.)/255.,L4=vec3(219.,220.,245.)/255.,LC=vec3(166.,168.,222.)/255.;\n'+
+ 'void main(){vec2 X=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D,p=X,cs=R/D;\n'+
+ ' vec2 d=p-M;float dd=dot(d,d),Rr=190.,R2=Rr*Rr;p-=d/(sqrt(dd)+1e-3)*exp(-dd/(R2*.6))*Rr*.9*MS;\n'+
+ ' float sc=1./380.,t=T;\n'+
+ ' vec2 w=vec2(vn(p*sc*.6+vec2(t*.02,1.7)),vn(p*sc*.6+vec2(4.3,-t*.017)))-.5;p+=w*70.;\n'+
+ ' vec2 A=(X/cs-FC.xy)/FC.zw,E=(X-NE.xy)/NE.zw;\n'+
+ ' float n=vn(vec2(p.x*sc+t*.025,p.y*sc*1.15-t*.018))*.6+vn(p*sc*2.3+vec2(5.2-t*.02,1.3))*.28+vn(p*sc*5.1+vec2(t*.03,9.))*.12\n'+
+ '   +.36*exp(-dot(A,A))-.15-.5*max(0.,1.-length(E));\n'+
+ ' float fw=max(fwidth(n),1e-5);vec2 g=vec2(dFdx(n),-dFdy(n));vec2 gn=g/(length(g)+1e-6);\n'+
+ ' float lit=dot(gn,normalize(vec2(-.55,-.83)));\n'+
+ ' vec3 col=L0;float ln=0.,sh=0.,hi=0.;vec4 TH=vec4(.5,.57,.64,.71);\n'+
+ ' for(int k=0;k<4;k++){float th=TH[k],s=n-th;vec3 B=k==0?L1:k==1?L2:k==2?L3:L4;col=mix(col,B,smoothstep(-fw,fw,s));\n'+
+ '  ln=max(ln,1.-smoothstep(0.,fw*1.25,abs(s)));\n'+
+ '  float in1=smoothstep(-fw,fw,s)*exp(-max(s,0.)*55.);sh+=in1;hi+=smoothstep(-fw,fw,s)*exp(-max(s,0.)*140.);}\n'+
+ ' col*=1.-.03*sh*(.6-.4*lit);\n'+
+ ' col+=vec3(.5,.5,.6)*.05*hi*max(lit,0.);\n'+
+ ' col=mix(col,LC,ln*(.26+.12*max(-lit,0.)));\n'+
+ ' float gl2=exp(-dd/(R2*1.6))*MS;col+=vec3(.02,.02,.045)*gl2;\n'+
+ ' col+=(h(gl_FragCoord.xy+fract(t))-.5)/255.;\n'+
+ ' o=vec4(col,1.);}';
+ function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null}
+ var v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return false;
+ var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+ gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ var U={};['R','T','D','MS','M','NE','FC'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+ var dpr,CW2,CH2;
+ function rs(){var r=c.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);CW2=r.width;CH2=r.height;c.width=Math.round(CW2*dpr);c.height=Math.round(CH2*dpr);gl.viewport(0,0,c.width,c.height);
+  var hh=cv.querySelector('h1').getBoundingClientRect(),nx=hh.left+hh.width*.45-r.left,ny=hh.top+hh.height/2-r.top,nrx=Math.max(hh.width*1.15,CW2*.3),nry=Math.max(hh.height*3.2,CH2*.3),fc=[.8,.5,.4,.7];
+  if(CH2>CW2){fc=[.7,.86,.7,.3];nry=hh.height*2.6}
+  gl.uniform2f(U.R,c.width,c.height);gl.uniform1f(U.D,dpr);gl.uniform4f(U.NE,nx,ny,nrx,nry);gl.uniform4f(U.FC,fc[0],fc[1],fc[2],fc[3]);}
+ rs();addEventListener('resize',rs);
+ var red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),go=true,
+     mx=CW2*.5,my=CH2*.5,vx=0,vy=0,tx=mx,ty=my,ms=0,mt=0,last=0;
+ cv.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(mt===0){mx=tx;my=ty}mt=1;last=performance.now();if(red)requestAnimationFrame(fr)});
+ cv.addEventListener('pointerleave',function(){mt=0});
+ new IntersectionObserver(function(es){var w=go;go=es[0].isIntersecting;if(go&&!w)requestAnimationFrame(fr)}).observe(cv);
+ function fr(now){if(!go)return;
+  /* 커서는 스프링으로 따라감: 살짝 늦게, 넘치지 않게 */
+  vx=(vx+(tx-mx)*.09)*.72;vy=(vy+(ty-my)*.09)*.72;mx+=vx;my+=vy;ms+=(mt-ms)*.06;
+  gl.uniform1f(U.T,red?0:(now-t0)/1000);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.MS,ms);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!red||now-last<1500)requestAnimationFrame(fr)}
+ requestAnimationFrame(fr);return true;
+})())return;
+var _cn=c.cloneNode(false);c.parentNode.replaceChild(_cn,c);c=_cn; /* webgl2 문맥을 잡았다가 실패했으면 새 캔버스로 */
+x=c.getContext('2d');
 var P=new Uint8Array(512);(function(){var p=[],i,s=7;for(i=0;i<256;i++)p[i]=i;for(i=255;i>0;i--){s=(s*16807)%2147483647;var j=s%(i+1),t=p[i];p[i]=p[j];p[j]=t}for(i=0;i<512;i++)P[i]=p[i&255]})();
 function hs(i,j){return P[(P[i&255]+j)&511]/255}
 function vn(px,py){var xi=Math.floor(px),yi=Math.floor(py),xf=px-xi,yf=py-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hs(xi,yi),b=hs(xi+1,yi),cc=hs(xi,yi+1),d=hs(xi+1,yi+1);return (a+(b-a)*u)*(1-v)+(cc+(d-cc)*u)*v}
